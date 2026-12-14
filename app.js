@@ -321,7 +321,15 @@
     });
 
     updateRoomStatus(items);
-    feed.scrollTop = feed.scrollHeight;
+    var scrollBottom = function () {
+      feed.scrollTop = feed.scrollHeight;
+      if (feed.lastElementChild) {
+        try { feed.lastElementChild.scrollIntoView({ block: 'end' }); } catch (e) {}
+      }
+      window.scrollTo(0, document.documentElement.scrollHeight || document.body.scrollHeight);
+    };
+    requestAnimationFrame(scrollBottom);
+    setTimeout(scrollBottom, 80);
   }
 
   function updateRoomStatus(items) {
