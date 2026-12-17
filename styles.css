@@ -95,7 +95,7 @@ html, body {
   white-space: nowrap;
 }
 
-button { font-family: inherit; cursor: pointer; }
+button { font-family: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 .ghost-button {
   border: 1px solid var(--line);
@@ -322,6 +322,8 @@ textarea:focus, select:focus { outline: 2px solid #cfd6e6; outline-offset: 1px; 
 
 /* ---------- 입력 ---------- */
 .composer {
+  position: relative;
+  z-index: 10;
   background: var(--card);
   border-top: 1px solid var(--line);
   padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
@@ -330,8 +332,10 @@ textarea:focus, select:focus { outline: 2px solid #cfd6e6; outline-offset: 1px; 
   gap: 8px;
 }
 
-.mode-row { display: flex; gap: 6px; }
+.mode-row { display: flex; gap: 6px; position: relative; z-index: 1; }
 .mode-button {
+  position: relative;
+  z-index: 1;
   flex: 1;
   border: 1px solid var(--line);
   background: #f6f7f9;

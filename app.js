@@ -17,12 +17,19 @@
   var POLL_OFFICE_MS = 25000;
   var POLL_ROOM_MS = 28000;
 
+  function safeGet(key) {
+    try { return sessionStorage.getItem(key); } catch (_) { return null; }
+  }
+  function safeSet(key, val) {
+    try { sessionStorage.setItem(key, val); } catch (_) {}
+  }
+
   var state = {
-    session: sessionStorage.getItem(SESSION_KEY) || '',
-    email: sessionStorage.getItem(EMAIL_KEY) || '',
+    session: safeGet(SESSION_KEY) || '',
+    email: safeGet(EMAIL_KEY) || '',
     tab: 'office',
-    meetingMode: sessionStorage.getItem(MODE_KEY) === 'meeting',
-    turns: Number(sessionStorage.getItem(TURNS_KEY) || 4) || 4,
+    meetingMode: safeGet(MODE_KEY) === 'meeting',
+    turns: Number(safeGet(TURNS_KEY) || 4) || 4,
     feed: [],
     officeAcked: {},
     tidyBackup: null,
@@ -471,20 +478,20 @@
 
     $('mode-single').addEventListener('click', function () {
       state.meetingMode = false;
-      sessionStorage.setItem(MODE_KEY, 'single');
+      safeSet(MODE_KEY, 'single');
       applyModeUi();
     });
 
     $('mode-meeting').addEventListener('click', function () {
       state.meetingMode = true;
-      sessionStorage.setItem(MODE_KEY, 'meeting');
+      safeSet(MODE_KEY, 'meeting');
       applyModeUi();
     });
 
     Array.prototype.forEach.call(document.querySelectorAll('.pill'), function (pill) {
       pill.addEventListener('click', function () {
         state.turns = Number(pill.getAttribute('data-turns')) || 4;
-        sessionStorage.setItem(TURNS_KEY, String(state.turns));
+        safeSet(TURNS_KEY, String(state.turns));
         applyModeUi();
       });
     });
