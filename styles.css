@@ -322,7 +322,8 @@ textarea:focus, select:focus { outline: 2px solid #cfd6e6; outline-offset: 1px; 
 
 /* ---------- 입력 ---------- */
 .composer {
-  position: relative;
+  position: sticky;
+  bottom: 0;
   z-index: 10;
   background: var(--card);
   border-top: 1px solid var(--line);
@@ -372,5 +373,3 @@ textarea:focus, select:focus { outline: 2px solid #cfd6e6; outline-offset: 1px; 
   .room-feed, #tab-office { padding-left: 18px; padding-right: 18px; }
   .msg-col { max-width: 66%; }
 }
-
-#app-screen { height: 100dvh; max-height: 100dvh; overflow: hidden; }
